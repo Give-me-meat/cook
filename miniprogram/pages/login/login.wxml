@@ -1,0 +1,42 @@
+<!-- 登录页 - 选择身份 -->
+<view class="login-page">
+  <view class="hero">
+    <text class="hero-emoji">🐷🌿🐱</text>
+    <text class="hero-title">笨笨猪小菜园</text>
+    <text class="hero-desc">选一个身份开始吧~</text>
+  </view>
+
+  <view class="role-cards" wx:if="{{!showNicknameInput}}">
+    <view class="role-card chef" bindtap="loginAsChef">
+      <text class="role-emoji">🐷</text>
+      <text class="role-name">笨笨猪</text>
+      <text class="role-desc">我是大厨，管理菜单~</text>
+    </view>
+
+    <view class="role-card customer" bindtap="loginAsGirlfriend">
+      <text class="role-emoji">🐱</text>
+      <text class="role-name">小猪宝</text>
+      <text class="role-desc">我来点菜，好吃的都安排上~</text>
+    </view>
+  </view>
+
+  <view class="nickname-section" wx:if="{{showNicknameInput}}">
+    <text class="section-title">你好呀，{{roleName}} ~</text>
+    <input class="nickname-input"
+      placeholder="输入你的昵称（可选）"
+      value="{{nickname}}"
+      bindinput="onNicknameInput"
+      maxlength="10" />
+    <button class="btn-primary btn-block mt-24" bindtap="confirmLogin">
+      进入小菜园 🌿
+    </button>
+    <view class="mt-16 text-center text-small" bindtap="doLogin">
+      不想输入？直接进入~
+    </view>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="footer-decor">
+    <text>🐾 🐾 🐾 🐾 🐾</text>
+  </view>
+</view>

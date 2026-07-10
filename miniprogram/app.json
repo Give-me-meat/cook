@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/order/order",
+    "pages/orders/orders",
+    "pages/menu/menu",
+    "pages/login/login"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#7ECB76",
+    "navigationBarTitleText": "笨笨猪小菜园 🐷🐱",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF9F0"
+  },
+  "tabBar": {
+    "color": "#BBBBBB",
+    "selectedColor": "#7ECB76",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "🏡 小菜园",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "🍳 点菜啦",
+        "iconPath": "images/order.png",
+        "selectedIconPath": "images/order-active.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "📋 订单",
+        "iconPath": "images/orders.png",
+        "selectedIconPath": "images/orders-active.png"
+      },
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "📖 小菜单",
+        "iconPath": "images/menu.png",
+        "selectedIconPath": "images/menu-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,99 @@
+<!-- 首页 - 笨笨猪小菜园 🐷🐱 -->
+<view class="page">
+  <!-- 顶部欢迎 -->
+  <view class="hero-banner">
+    <view class="hero-bg"></view>
+    <view class="hero-content">
+      <text class="hero-emoji">🐷🌱🐱</text>
+      <text class="hero-greeting">{{greeting}}</text>
+      <text class="hero-name">{{userInfo.nickname}}</text>
+    </view>
+    <text class="paw-decor paw-1">🐾</text>
+    <text class="paw-decor paw-2">🐾</text>
+    <text class="paw-decor paw-3">🐾</text>
+  </view>
+
+  <!-- 进行中的订单 -->
+  <view class="section" wx:if="{{activeOrder}}">
+    <view class="section-header">
+      <text class="section-title">🍳 正在烹饪中...</text>
+    </view>
+    <view class="card active-order-card" bindtap="goOrders">
+      <view class="flex-between mb-16">
+        <text class="badge-status badge-{{activeOrder.status}}">
+          {{activeOrder.status === 'pending' ? '⏳ 等待接单' : '🔥 烹饪中'}}
+        </text>
+        <text class="text-small">{{activeOrder.created_at}}</text>
+      </view>
+      <view class="order-dishes">
+        <block wx:for="{{activeOrder.items}}" wx:key="id">
+          <text class="order-dish-item">{{item.dish_name}} x{{item.quantity}}</text>
+        </block>
+      </view>
+      <view class="mt-16 text-small" wx:if="{{activeOrder.note}}">💬 {{activeOrder.note}}</view>
+
+      <view class="mt-16 flex" style="gap:16rpx">
+        <block wx:if="{{role === 'chef' && activeOrder.status === 'pending'}}">
+          <button class="btn-primary btn-small flex-1" data-id="{{activeOrder.id}}" data-status="cooking" bindtap="updateStatus">🐷 接单做菜!</button>
+        </block>
+        <block wx:if="{{role === 'chef' && activeOrder.status === 'cooking'}}">
+          <button class="btn-primary btn-small flex-1" data-id="{{activeOrder.id}}" data-status="done" bindtap="updateStatus">✅ 做好啦!</button>
+        </block>
+        <block wx:if="{{role === 'customer' && activeOrder.status !== 'done'}}">
+          <button class="btn-outline btn-small flex-1" data-id="{{activeOrder.id}}" data-status="cancelled" bindtap="updateStatus">取消</button>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <view class="quick-btn order-btn" bindtap="goOrder">
+      <text class="quick-icon">🍳</text>
+      <text class="quick-label">我要点菜</text>
+      <text class="quick-byline">🐱 安排好吃的~</text>
+    </view>
+    <view class="quick-btn menu-btn" bindtap="goMenu">
+      <text class="quick-icon">📖</text>
+      <text class="quick-label">管理菜单</text>
+      <text class="quick-byline">🐷 更新菜谱~</text>
+    </view>
+    <view class="quick-btn history-btn" bindtap="goOrders">
+      <text class="quick-icon">📋</text>
+      <text class="quick-label">查看订单</text>
+      <text class="quick-byline">✨ 历史记录~</text>
+    </view>
+  </view>
+
+  <!-- 最近订单 -->
+  <view class="section" wx:if="{{recentOrders.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">📋 最近订单</text>
+    </view>
+    <block wx:for="{{recentOrders}}" wx:key="id">
+      <view class="card card-solid mini-order" bindtap="goOrders">
+        <view class="flex-between">
+          <view class="flex" style="gap:12rpx">
+            <text class="badge-status badge-{{item.status}}">
+              {{item.status === 'pending' ? '等待中' : item.status === 'cooking' ? '烹饪中' : item.status === 'done' ? '已完成' : '已取消'}}
+            </text>
+            <text class="text-muted text-small">{{item.items.length}}道菜</text>
+          </view>
+          <text class="text-small">{{item.created_at}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!activeOrder && recentOrders.length === 0}}">
+    <text class="icon">🌿🐱</text>
+    <text class="title">小菜园还没开张呢~</text>
+    <text class="desc">点几道菜，让笨笨猪大显身手吧！</text>
+  </view>
+
+  <view class="bottom-decor">
+    <text>💚 笨笨猪小菜园 · 爱心厨房 💚</text>
+    <text class="decor-paws">🐾 🐾 🐾</text>
+  </view>
+</view>

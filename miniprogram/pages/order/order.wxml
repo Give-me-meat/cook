@@ -1,0 +1,81 @@
+<!-- 点菜页 - 女朋友侧 🐱 -->
+<view class="page">
+  <!-- 标题 -->
+  <view class="page-header">
+    <text class="emoji">🍳🐱</text>
+    <view>
+      <text class="title">点菜啦~</text>
+      <text class="subtitle">选几道喜欢的，笨笨猪来做！</text>
+    </view>
+  </view>
+
+  <!-- 分类 Tab -->
+  <scroll-view class="category-tabs" scroll-x>
+    <view class="tab-list">
+      <block wx:for="{{categories}}" wx:key="id">
+        <view
+          class="tab-item {{activeCategoryId === item.id ? 'active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="switchCategory">
+          <text>{{item.icon}}</text>
+          <text>{{item.name}}</text>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <!-- 菜品列表 -->
+  <scroll-view class="dish-scroll" scroll-y>
+    <block wx:for="{{dishes}}" wx:key="id">
+      <view class="card card-solid dish-row">
+        <view class="flex-1">
+          <view class="flex" style="gap:12rpx">
+            <text class="dish-icon">{{item.category_icon || '🍽️'}}</text>
+            <text class="dish-name">{{item.name}}</text>
+          </view>
+          <text class="dish-desc" wx:if="{{item.description}}">💬 {{item.description}}</text>
+        </view>
+        <view class="dish-actions">
+          <view class="stepper">
+            <view class="btn" data-id="{{item.id}}" bindtap="removeFromCart">−</view>
+            <text class="num">
+              {{cartMap[item.id] || 0}}
+            </text>
+            <view class="btn" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="addToCart">+</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{dishes.length === 0}}">
+      <text class="icon">🍽️😿</text>
+      <text class="title">还没有菜品~</text>
+      <text class="desc">让笨笨猪先去菜单页添加吧！</text>
+    </view>
+
+    <!-- 底部占位 -->
+    <view style="height: 300rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部菜篮栏 -->
+  <view class="cart-bar" wx:if="{{cart.length > 0}}">
+    <view class="cart-info" bindtap="toggleNote">
+      <view class="cart-count">
+        <text class="cart-badge">{{cartTotal}}</text>
+        <text class="cart-label">道菜在篮子里 🧺</text>
+      </view>
+      <view class="cart-items">
+        <block wx:for="{{cart}}" wx:key="dish_id">
+          <text class="cart-item-tag">{{item.icon}} {{item.dish_name}} x{{item.quantity}}</text>
+        </block>
+      </view>
+      <text class="text-small mt-8" wx:if="{{note}}">💬 {{note}}</text>
+    </view>
+
+    <view class="cart-actions">
+      <button class="btn-outline btn-small" bindtap="clearCart">清空</button>
+      <button class="btn-pink" bindtap="submitOrder">下单 🐷</button>
+    </view>
+  </view>
+</view>

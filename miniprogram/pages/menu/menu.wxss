@@ -1,0 +1,36 @@
+/* 菜单管理页 */
+.category-tabs { white-space: nowrap; padding: 0 24rpx 16rpx; }
+.tab-list { display: flex; gap: 16rpx; }
+.tab-item {
+  display: inline-flex; align-items: center; gap: 6rpx;
+  padding: 12rpx 28rpx; border-radius: 32rpx;
+  background: white; border: 2rpx solid #eee;
+  font-size: 26rpx; color: var(--text-mid);
+}
+.tab-item.active {
+  background: var(--green-bg); border-color: var(--green); color: var(--green); font-weight: 600;
+}
+
+.dish-list { padding-bottom: 120rpx; }
+.dish-card { margin: 12rpx 24rpx; }
+.dish-icon { font-size: 32rpx; }
+.dish-name { font-size: 30rpx; font-weight: 600; }
+.dish-desc { font-size: 24rpx; color: var(--text-mid); padding-left: 44rpx; }
+.dish-price { font-size: 28rpx; font-weight: 600; color: var(--pink); }
+
+/* FAB 添加按钮 */
+.fab {
+  position: fixed; bottom: 120rpx; right: 32rpx;
+  width: 96rpx; height: 96rpx; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), #6DBF65);
+  box-shadow: 0 8rpx 24rpx rgba(126,203,118,0.4);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+}
+.fab:active { transform: scale(0.9); }
+.fab-icon { font-size: 48rpx; color: white; font-weight: 300; line-height: 1; }
+
+.bottom-decor {
+  text-align: center; padding: 32rpx 0 80rpx;
+  color: var(--text-light); font-size: 22rpx;
+}

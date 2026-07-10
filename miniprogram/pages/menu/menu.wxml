@@ -1,0 +1,64 @@
+<!-- 菜单管理页 🐷 -->
+<view class="page">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="emoji">📖🐱</text>
+    <view>
+      <text class="title">小菜单</text>
+      <text class="subtitle">笨笨猪的拿手好菜~</text>
+    </view>
+  </view>
+
+  <!-- 分类 Tab -->
+  <scroll-view class="category-tabs" scroll-x>
+    <view class="tab-list">
+      <block wx:for="{{categories}}" wx:key="id">
+        <view
+          class="tab-item {{activeCategoryId === item.id ? 'active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="switchCategory">
+          <text>{{item.icon}}</text>
+          <text>{{item.name}}</text>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <!-- 菜品列表 -->
+  <view class="dish-list">
+    <block wx:for="{{dishes}}" wx:key="id">
+      <view class="card card-solid dish-card" data-id="{{item.id}}" data-name="{{item.name}}"
+        bindlongpress="onDishLongPress">
+        <view class="flex-between">
+          <view class="flex-1">
+            <view class="flex" style="gap:12rpx">
+              <text class="dish-icon">{{item.category_icon || '🍽️'}}</text>
+              <text class="dish-name">{{item.name}}</text>
+            </view>
+            <text class="dish-desc mt-8" wx:if="{{item.description}}">💬 {{item.description}}</text>
+            <text class="text-small mt-8">{{item.category_name}}</text>
+          </view>
+          <view class="dish-price" wx:if="{{item.price > 0}}">
+            <text>¥{{item.price}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{dishes.length === 0}}">
+      <text class="icon">🍽️🐱</text>
+      <text class="title">还没有菜品哦~</text>
+      <text class="desc">点右下角 + 添加第一道菜吧！</text>
+    </view>
+  </view>
+
+  <!-- 添加按钮（仅厨师可见） -->
+  <view class="fab" wx:if="{{isChef}}" bindtap="addDish">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <view class="bottom-decor">
+    <text>🐾 长按菜品可以编辑或删除哦~</text>
+  </view>
+</view>

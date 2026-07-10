@@ -1,0 +1,215 @@
+/* ===== 🐷🐱 笨笨猪小菜园 - 全局可爱温馨风格 ===== */
+
+page {
+  --green: #7ECB76;
+  --green-light: #B8E6B3;
+  --green-bg: #ECF9EB;
+  --yellow: #FFE7A0;
+  --yellow-light: #FFF6DC;
+  --pink: #FFB5C2;
+  --pink-light: #FFE8EC;
+  --orange: #FFB380;
+  --orange-light: #FFF0E6;
+  --cream: #FFF9F0;
+  --text: #4A4A4A;
+  --text-light: #B0B0B0;
+  --text-mid: #999;
+  --white: #FFFFFF;
+  --radius-sm: 12rpx;
+  --radius: 20rpx;
+  --radius-lg: 28rpx;
+  --shadow-sm: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  --shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+
+  background-color: var(--cream);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+  color: var(--text);
+  font-size: 28rpx;
+  box-sizing: border-box;
+  line-height: 1.6;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  margin: 16rpx 24rpx;
+  box-shadow: var(--shadow);
+  border: 2rpx dashed var(--green-light);
+}
+.card-solid {
+  border-style: solid;
+}
+
+/* ===== 按钮 ===== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--green), #8FD88A);
+  color: white;
+  border: none;
+  border-radius: 48rpx;
+  padding: 18rpx 56rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 6rpx 20rpx rgba(126,203,118,0.3);
+}
+.btn-primary:active { opacity: 0.85; }
+
+.btn-warning {
+  background: linear-gradient(135deg, var(--yellow), #FFD666);
+  color: var(--text);
+  border: none;
+  border-radius: 48rpx;
+  padding: 18rpx 56rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 6rpx 20rpx rgba(255,231,160,0.4);
+}
+
+.btn-pink {
+  background: linear-gradient(135deg, var(--pink), #FF9EAF);
+  color: white;
+  border: none;
+  border-radius: 48rpx;
+  padding: 18rpx 56rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 6rpx 20rpx rgba(255,181,194,0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--green);
+  border: 2rpx solid var(--green);
+  border-radius: 48rpx;
+  padding: 12rpx 32rpx;
+  font-size: 26rpx;
+}
+.btn-small {
+  padding: 8rpx 24rpx;
+  font-size: 24rpx;
+  border-radius: 32rpx;
+}
+.btn-block { display: block; width: 100%; }
+
+/* ===== 标签 ===== */
+.tag {
+  display: inline-block;
+  padding: 6rpx 18rpx;
+  border-radius: 24rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+.tag-green { background: var(--green-bg); color: #4a9; }
+.tag-yellow { background: var(--yellow-light); color: #b8860b; }
+.tag-pink { background: var(--pink-light); color: #d44; }
+.tag-gray { background: #f0f0f0; color: #999; }
+
+/* ===== 订单状态徽章 ===== */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+.badge-pending { background: var(--yellow-light); color: #B8860B; }
+.badge-cooking { background: var(--orange-light); color: #E8883A; }
+.badge-done { background: var(--green-bg); color: #4A9; }
+.badge-cancelled { background: #F5F5F5; color: #BBB; }
+
+/* ===== 空状态 ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  color: var(--text-light);
+}
+.empty-state .icon { font-size: 120rpx; margin-bottom: 24rpx; }
+.empty-state .title { font-size: 30rpx; color: var(--text); margin-bottom: 8rpx; }
+.empty-state .desc { font-size: 24rpx; }
+
+/* ===== 弹性布局 ===== */
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1; }
+
+/* ===== 间距 ===== */
+.mt-8 { margin-top: 8rpx; }
+.mt-12 { margin-top: 12rpx; }
+.mt-16 { margin-top: 16rpx; }
+.mt-24 { margin-top: 24rpx; }
+.mb-8 { margin-bottom: 8rpx; }
+.mb-16 { margin-bottom: 16rpx; }
+.mb-24 { margin-bottom: 24rpx; }
+.p-16 { padding: 16rpx; }
+.p-24 { padding: 24rpx; }
+
+/* ===== 文字工具 ===== */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-small { font-size: 24rpx; color: var(--text-light); }
+.text-green { color: var(--green); }
+.text-pink { color: var(--pink); }
+.text-orange { color: var(--orange); }
+.text-bold { font-weight: 600; }
+.text-muted { color: var(--text-mid); }
+
+/* ===== 装饰分隔线 ===== */
+.wave-divider {
+  height: 20rpx;
+  background: repeating-linear-gradient(
+    90deg, transparent, transparent 8rpx,
+    var(--green-light) 8rpx, var(--green-light) 12rpx
+  );
+  border-radius: 10rpx;
+  margin: 24rpx 0;
+  opacity: 0.5;
+}
+
+/* ===== 页面标题区 ===== */
+.page-header {
+  padding: 32rpx 24rpx 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.page-header .emoji { font-size: 48rpx; }
+.page-header .title { font-size: 36rpx; font-weight: 700; }
+.page-header .subtitle { font-size: 24rpx; color: var(--text-mid); }
+
+/* ===== 输入框 ===== */
+.input-area {
+  background: var(--white);
+  border: 2rpx solid #eee;
+  border-radius: var(--radius);
+  padding: 16rpx 24rpx;
+  font-size: 28rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+.input-area:focus { border-color: var(--green); }
+
+/* ===== 数量选择器 ===== */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.stepper .btn {
+  width: 48rpx; height: 48rpx;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32rpx; font-weight: 700;
+  border: 2rpx solid #ddd;
+  background: white;
+  color: var(--text);
+}
+.stepper .btn:active { background: var(--green-bg); border-color: var(--green); }
+.stepper .num { font-size: 30rpx; font-weight: 600; min-width: 48rpx; text-align: center; }

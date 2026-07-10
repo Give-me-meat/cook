@@ -1,0 +1,36 @@
+/* 订单列表页 */
+.status-tabs {
+  display: flex; gap: 12rpx; padding: 0 24rpx 16rpx;
+  white-space: nowrap;
+}
+.status-tab {
+  padding: 10rpx 24rpx; border-radius: 24rpx;
+  background: white; border: 2rpx solid #eee;
+  font-size: 24rpx; color: var(--text-mid);
+}
+.status-tab.active {
+  background: var(--green-bg); border-color: var(--green); color: var(--green); font-weight: 600;
+}
+
+.order-list { padding-bottom: 80rpx; }
+.order-card { margin: 12rpx 24rpx; }
+
+.order-items { display: flex; flex-direction: column; gap: 8rpx; }
+.order-item-row {
+  display: flex; align-items: center; gap: 8rpx;
+  padding: 8rpx 0;
+}
+.oi-icon { font-size: 24rpx; }
+.oi-name { font-size: 28rpx; flex: 1; }
+.oi-qty { font-size: 24rpx; color: var(--text-mid); font-weight: 500; }
+
+.order-note {
+  font-size: 24rpx; color: var(--text-mid);
+  margin-top: 12rpx; padding-top: 12rpx;
+  border-top: 1rpx dashed #eee;
+}
+
+.order-actions {
+  display: flex; gap: 16rpx; justify-content: flex-end;
+  padding-top: 12rpx; border-top: 1rpx dashed #eee;
+}

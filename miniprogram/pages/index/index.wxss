@@ -1,0 +1,61 @@
+/* 首页 - 🐷🐱 */
+.hero-banner {
+  position: relative;
+  margin: 0 24rpx 24rpx;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 260rpx;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ECF9EB 0%, #FFE8EC 50%, #FFF6DC 100%);
+}
+.hero-content {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 48rpx 24rpx 36rpx;
+}
+.hero-emoji { font-size: 64rpx; margin-bottom: 16rpx; }
+.hero-greeting { font-size: 30rpx; color: var(--text); font-weight: 500; }
+.hero-name { font-size: 24rpx; color: var(--text-mid); margin-top: 6rpx; }
+
+.paw-decor { position: absolute; z-index: 1; font-size: 28rpx; opacity: 0.35; }
+.paw-1 { bottom: 16rpx; left: 20rpx; transform: rotate(-15deg); }
+.paw-2 { top: 24rpx; right: 32rpx; transform: rotate(25deg); }
+.paw-3 { bottom: 40rpx; right: 80rpx; transform: rotate(10deg); font-size: 20rpx; }
+
+.quick-actions { display: flex; gap: 16rpx; margin: 0 24rpx 24rpx; }
+.quick-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 28rpx 16rpx; border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.quick-btn:active { transform: scale(0.96); }
+.order-btn { background: linear-gradient(135deg, #FFE8EC, #FFD6DD); border: 2rpx solid var(--pink-light); }
+.menu-btn { background: linear-gradient(135deg, #ECF9EB, #D8F2D5); border: 2rpx solid var(--green-light); }
+.history-btn { background: linear-gradient(135deg, #FFF6DC, #FFE7A0); border: 2rpx solid #FFD666; }
+.quick-icon { font-size: 44rpx; margin-bottom: 8rpx; }
+.quick-label { font-size: 26rpx; font-weight: 600; color: var(--text); }
+.quick-byline { font-size: 20rpx; color: var(--text-mid); margin-top: 4rpx; }
+
+.section { margin-bottom: 8rpx; }
+.section-header { padding: 16rpx 24rpx 8rpx; display: flex; align-items: center; justify-content: space-between; }
+.section-title { font-size: 30rpx; font-weight: 700; }
+
+.active-order-card {
+  border: 2rpx solid var(--yellow);
+  border-left: 8rpx solid var(--orange);
+  background: linear-gradient(135deg, #FFFDF7, #FFF9F0);
+}
+.order-dishes { display: flex; flex-wrap: wrap; gap: 8rpx; }
+.order-dish-item {
+  background: var(--green-bg); color: var(--text);
+  padding: 6rpx 18rpx; border-radius: 24rpx; font-size: 24rpx;
+}
+.mini-order { padding: 16rpx 24rpx; }
+
+.bottom-decor {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 48rpx 0 80rpx; color: var(--text-light); font-size: 22rpx;
+}
+.decor-paws { margin-top: 12rpx; letter-spacing: 12rpx; font-size: 20rpx; }
